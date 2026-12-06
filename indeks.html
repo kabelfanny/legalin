@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEGALIN — Legal Information | Kenali Hukum, Pahami Hak, Temukan Perlindungan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ungu-tua: #21143D;
+      --ungu-utama: #5B3B91;
+      --ungu-utama-gelap: #472C74;
+      --ungu-muda: #EEE8F7;
+      --emas: #D7B56D;
+      --emas-terang: #E8CE93;
+      --putih-gading: #FBF9FD;
+      --putih: #FFFFFF;
+      --teks-utama: #1F1733;
+      --teks-sekunder: #4E4663;
+      --teks-redup: #6F6785;
+      --garis: #E3DCF0;
+      --sukses-bg: #EAF6EF;
+      --sukses-teks: #185C37;
+      --peringatan-bg: #FDF5E4;
+      --peringatan-teks: #6E4B0A;
+      --bayangan-sm: 0 4px 14px rgba(33, 20, 61, 0.06);
+      --bayangan-md: 0 12px 32px rgba(33, 20, 61, 0.10);
+      --bayangan-lg: 0 20px 48px rgba(33, 20, 61, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transisi: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--putih-gading);
+      color: var(--teks-utama);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--ungu-tua);
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--emas);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Bar Darurat & Akses Cepat */
+    .quick-help-bar {
+      background-color: var(--ungu-tua);
+      color: var(--putih);
+      font-size: 0.85rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(215, 181, 109, 0.25);
+    }
+
+    .quick-help-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-help-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emas-terang);
+      font-weight: 600;
+    }
+
+    .quick-help-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .help-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--putih);
+      font-weight: 500;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: var(--transisi);
+    }
+
+    .help-chip:hover {
+      background: var(--emas);
+      color: var(--ungu-tua);
+      border-color: var(--emas);
+    }
+
+    /* Header & Navigasi */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(251, 249, 253, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--ungu-tua);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ungu-utama);
+      letter-spacing: 0.03em;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--teks-sekunder);
+      transition: var(--transisi);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background-color: var(--ungu-muda);
+      color: var(--ungu-tua);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-cms-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--garis);
+      background: var(--putih);
+      color: var(--ungu-tua);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transisi);
+    }
+
+    .btn-cms-trigger:hover {
+      border-color: var(--ungu-utama);
+      background: var(--ungu-muda);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--garis);
+      background: var(--putih);
+      color: var(--ungu-tua);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--putih);
+      border-bottom: 1px solid var(--garis);
+      padding: 16px 20px 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Tombol Umum */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: var(--transisi);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--ungu-utama);
+      color: var(--putih);
+      border-color: var(--ungu-utama);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ungu-utama-gelap);
+      border-color: var(--ungu-utama-gelap);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background-color: var(--emas);
+      color: var(--ungu-tua);
+      border-color: var(--emas);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--emas-terang);
+      border-color: var(--emas-terang);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--putih);
+      color: var(--ungu-tua);
+      border-color: var(--garis);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ungu-muda);
+      border-color: var(--ungu-utama);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--putih);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: var(--emas);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero / Beranda */
+    .hero {
+      background: linear-gradient(135deg, var(--ungu-tua) 0%, #2D1B54 58%, var(--ungu-utama) 100%);
+      color: var(--putih);
+      padding: 56px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(215, 181, 109, 0.16) 0%, rgba(215, 181, 109, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(238, 232, 247, 0.14);
+      border: 1px solid rgba(215, 181, 109, 0.45);
+      color: var(--emas-terang);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-brand-line {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emas);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      color: var(--putih);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: var(--emas);
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .hero-stat span {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-visual {
+      background: rgba(251, 249, 253, 0.98);
+      color: var(--teks-utama);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--bayangan-lg);
+      border: 2px solid rgba(215, 181, 109, 0.55);
+    }
+
+    .hero-visual-caption {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--garis);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--teks-sekunder);
+    }
+
+    /* Bilah Pencarian Informasi Hukum */
+    .search-band {
+      margin-top: -28px;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 24px;
+    }
+
+    .search-card {
+      background: var(--putih);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: var(--bayangan-md);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ungu-utama);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--garis);
+      background: var(--putih-gading);
+      font-size: 0.95rem;
+      color: var(--teks-utama);
+      transition: var(--transisi);
+    }
+
+    .search-input:focus {
+      border-color: var(--ungu-utama);
+      background: var(--putih);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--ungu-muda);
+      color: var(--ungu-tua);
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .quick-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--teks-redup);
+    }
+
+    .tag-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ungu-muda);
+      color: var(--ungu-tua);
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transisi);
+    }
+
+    .tag-btn:hover {
+      background: var(--ungu-utama);
+      color: var(--putih);
+    }
+
+    #searchResultsPanel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--garis);
+    }
+
+    #searchResultsPanel.active {
+      display: block;
+    }
+
+    .search-result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .search-result-item {
+      background: var(--putih-gading);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      transition: var(--transisi);
+    }
+
+    .search-result-item:hover {
+      border-color: var(--ungu-utama);
+      background: var(--ungu-muda);
+    }
+
+    .result-category {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ungu-utama);
+      background: var(--ungu-muda);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* Section Styling */
+    section.page-section {
+      padding: 64px 0;
+    }
+
+    section.alt-bg {
+      background-color: var(--ungu-muda);
+      border-top: 1px solid #DFD5EF;
+      border-bottom: 1px solid #DFD5EF;
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ungu-utama);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-header p {
+      color: var(--teks-sekunder);
+      font-size: 1rem;
+    }
+
+    /* Kartu & Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--putih);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--bayangan-sm);
+      transition: var(--transisi);
+    }
+
+    .card:hover {
+      box-shadow: var(--bayangan-md);
+      border-color: #CFC2E6;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--ungu-muda);
+      color: var(--ungu-utama);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px solid rgba(91, 59, 145, 0.15);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--teks-sekunder);
+      font-size: 0.94rem;
+    }
+
+    .disclaimer-banner {
+      background: var(--peringatan-bg);
+      border: 1px solid rgba(215, 181, 109, 0.7);
+      border-left: 5px solid var(--emas);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 24px;
+      color: var(--peringatan-teks);
+      font-size: 0.92rem;
+    }
+
+    .disclaimer-banner strong {
+      color: var(--ungu-tua);
+    }
+
+    /* Edukasi Hukum Tabs */
+    .edu-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .edu-tab-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--garis);
+      background: var(--putih);
+      color: var(--teks-sekunder);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transisi);
+    }
+
+    .edu-tab-btn:hover {
+      border-color: var(--ungu-utama);
+      color: var(--ungu-tua);
+    }
+
+    .edu-tab-btn.active {
+      background: var(--ungu-utama);
+      color: var(--putih);
+      border-color: var(--ungu-utama);
+    }
+
+    .edu-panel {
+      display: none;
+    }
+
+    .edu-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .clean-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--teks-sekunder);
+      font-size: 0.94rem;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emas);
+      border: 2px solid var(--ungu-utama);
+    }
+
+    /* Hak-Hak Korban */
+    .right-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--ungu-tua);
+      color: var(--emas);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    /* Dasar Hukum */
+    .law-card {
+      background: var(--putih);
+      border: 1px solid var(--garis);
+      border-left: 5px solid var(--ungu-utama);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--bayangan-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .law-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .law-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--ungu-muda);
+      color: var(--ungu-tua);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .law-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--garis);
+    }
+
+    /* Akses Bantuan & SAPA 129 */
+    .sapa-spotlight {
+      background: linear-gradient(120deg, var(--ungu-tua) 0%, var(--ungu-utama) 100%);
+      color: var(--putih);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+      border: 2px solid var(--emas);
+      box-shadow: var(--bayangan-md);
+    }
+
+    .sapa-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .sapa-spotlight h3 {
+      color: var(--putih);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .sapa-spotlight p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+
+    .sapa-contact-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .sapa-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.9rem;
+      gap: 10px;
+    }
+
+    .sapa-row:last-child {
+      border-bottom: none;
+    }
+
+    .sapa-row strong {
+      color: var(--emas-terang);
+    }
+
+    .agency-meta {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--garis);
+      font-size: 0.85rem;
+      color: var(--teks-sekunder);
+      display: grid;
+      gap: 6px;
+    }
+
+    /* E-Book LEGALIN */
+    .ebook-box {
+      background: var(--putih);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--bayangan-md);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .ebook-cover {
+      background: linear-gradient(155deg, var(--ungu-tua) 0%, var(--ungu-utama) 100%);
+      color: var(--putih);
+      border-radius: 18px;
+      padding: 26px;
+      border: 2px solid var(--emas);
+      box-shadow: var(--bayangan-lg);
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ebook-cover-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(215, 181, 109, 0.2);
+      color: var(--emas-terang);
+      border: 1px solid rgba(215, 181, 109, 0.5);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .ebook-cover h3 {
+      color: var(--putih);
+      font-size: 1.25rem;
+      margin: 14px 0 10px;
+    }
+
+    .ebook-cover-foot {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 12px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .ebook-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--ungu-muda);
+      color: var(--ungu-tua);
+      font-size: 0.85rem;
+    }
+
+    .ebook-reader-panel {
+      display: none;
+      margin-top: 24px;
+      background: var(--putih);
+      border: 1.5px solid var(--ungu-utama);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--bayangan-md);
+    }
+
+    .ebook-reader-panel.open {
+      display: block;
+    }
+
+    .reader-header {
+      background: var(--ungu-tua);
+      color: var(--putih);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reader-body {
+      padding: 20px;
+      background: #F6F3FA;
+    }
+
+    .reader-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-sm);
+      background: var(--putih);
+    }
+
+    /* FAQ Accordion */
+    .faq-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--putih);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--bayangan-sm);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: var(--putih);
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ungu-tua);
+      cursor: pointer;
+      transition: var(--transisi);
+    }
+
+    .faq-question:hover {
+      background: var(--ungu-muda);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ungu-muda);
+      color: var(--ungu-utama);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-question[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+      background: var(--ungu-utama);
+      color: var(--putih);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 22px 18px;
+      color: var(--teks-sekunder);
+      font-size: 0.95rem;
+      border-top: 1px dashed var(--garis);
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Kontak Umum */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ungu-tua);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--garis);
+      background: var(--putih-gading);
+      font-size: 0.94rem;
+      color: var(--teks-utama);
+    }
+
+    .form-control:focus {
+      border-color: var(--ungu-utama);
+      background: var(--putih);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--sukses-bg);
+      color: var(--sukses-teks);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--ungu-tua);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 56px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    footer h4 {
+      color: var(--emas);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--emas-terang);
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(215, 181, 109, 0.3);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .footer-bottom {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* Tombol Kembali ke Atas */
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--ungu-utama);
+      color: var(--putih);
+      border: 2px solid var(--emas);
+      box-shadow: var(--bayangan-md);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 850;
+      transition: var(--transisi);
+    }
+
+    #backToTop.visible {
+      display: inline-flex;
+    }
+
+    #backToTop:hover {
+      background: var(--ungu-tua);
+      transform: translateY(-3px);
+    }
+
+    /* Modal Pengelola Konten (CMS) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 11, 38, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--putih);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--ungu-utama);
+      box-shadow: var(--bayangan-lg);
+    }
+
+    .modal-header {
+      background: var(--ungu-tua);
+      color: var(--putih);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .modal-header h3 {
+      color: var(--putih);
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--putih);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .cms-item-box {
+      background: var(--putih-gading);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Responsif */
+    @media (max-width: 992px) {
+      nav.desktop-nav, .btn-cms-trigger {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .hero-grid, .sapa-grid, .ebook-box, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .hero-highlights {
+        grid-template-columns: 1fr;
+      }
+      .mobile-nav-list {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 40px 0 52px;
+      }
+      section.page-section {
+        padding: 48px 0;
+      }
+      .ebook-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Akses Cepat Layanan Bantuan -->
+  <div class="quick-help-bar" role="region" aria-label="Akses Cepat Layanan Bantuan">
+    <div class="container quick-help-inner">
+      <div class="quick-help-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Akses Cepat Layanan Perlindungan (Bukan Layanan Darurat 24 Jam Internal LEGALIN)</span>
+      </div>
+      <div class="quick-help-actions">
+        <a class="help-chip" href="tel:129">Telp SAPA 129</a>
+        <a class="help-chip" href="https://wa.me/628111129129" target="_blank" rel="noopener noreferrer">WA 08111-129-129</a>
+        <a class="help-chip" href="https://laporsapa129.kemenpppa.go.id/" target="_blank" rel="noopener noreferrer">Portal SAPA 129</a>
+        <a class="help-chip" href="#bantuan">Semua Lembaga</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigasi Utama -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#beranda" class="brand" aria-label="Beranda LEGALIN">
+        <!-- Logo SVG LEGALIN -->
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="44" height="44" rx="12" fill="#21143D"/>
+          <path d="M22 7L34 12.2V21.5C34 29.3 28.9 35.6 22 38C15.1 35.6 10 29.3 10 21.5V12.2L22 7Z" fill="#5B3B91" stroke="#D7B56D" stroke-width="1.8"/>
+          <path d="M22 13V29M15.5 18H28.5M15.5 18L13.5 23.5H17.5L15.5 18ZM28.5 18L26.5 23.5H30.5L28.5 18Z" stroke="#FBF9FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22" cy="30.5" r="2" fill="#D7B56D"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">LEGALIN</span>
+          <span class="brand-sub">Legal Information</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#edukasi" class="nav-link">Edukasi Hukum</a>
+        <a href="#hak-korban" class="nav-link">Hak Korban</a>
+        <a href="#dasar-hukum" class="nav-link">Dasar Hukum</a>
+        <a href="#bantuan" class="nav-link">Akses Bantuan</a>
+        <a href="#ebook" class="nav-link">E-book</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="btn-cms-trigger" id="openCmsBtn" title="Kelola informasi hukum, tautan, dan e-book">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          <span>Kelola Konten</span>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container">
+        <div class="mobile-nav-list">
+          <a href="#beranda" class="nav-link mobile-link">Beranda</a>
+          <a href="#tentang" class="nav-link mobile-link">Tentang LEGALIN</a>
+          <a href="#edukasi" class="nav-link mobile-link">Edukasi Hukum</a>
+          <a href="#hak-korban" class="nav-link mobile-link">Hak-Hak Korban</a>
+          <a href="#dasar-hukum" class="nav-link mobile-link">Dasar Hukum</a>
+          <a href="#bantuan" class="nav-link mobile-link">Akses Bantuan</a>
+          <a href="#ebook" class="nav-link mobile-link">E-book LEGALIN</a>
+          <a href="#faq" class="nav-link mobile-link">FAQ</a>
+          <a href="#kontak" class="nav-link mobile-link">Kontak</a>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" id="openCmsMobileBtn">
+          Kelola Konten & Tautan Layanan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- A. BERANDA (HOME) -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <span>Inisiatif Edukasi Hukum • Fakultas Hukum Universitas Hasanuddin</span>
+        </div>
+        <div class="hero-brand-line">LEGALIN — Legal Information</div>
+        <h1>"Kenali Hukum, Pahami Hak, Temukan Perlindungan."</h1>
+        <p class="hero-desc">
+          Platform edukasi hukum digital yang menyajikan informasi hukum yang jelas, hak-hak korban, dasar hukum resmi di Indonesia, serta akses rujukan lembaga layanan bagi masyarakat, khususnya korban kekerasan seksual dan Kekerasan Dalam Rumah Tangga (KDRT).
+        </p>
+        <div class="hero-cta">
+          <a href="#edukasi" class="btn btn-gold">Pelajari Informasi Hukum</a>
+          <a href="#bantuan" class="btn btn-outline-light">Temukan Bantuan</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="hero-stat">
+            <strong>Bahasa Jelas</strong>
+            <span>Edukasi hukum yang mudah dipahami masyarakat umum</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Dasar Hukum Resmi</strong>
+            <span>Merujuk regulasi & portal pemerintah</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Akses Terarah</strong>
+            <span>Menghubungkan ke kanal layanan resmi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi Bertema Perlindungan Hukum (Tanpa Kekerasan Eksplisit) -->
+      <div class="hero-visual" aria-label="Ilustrasi Perlindungan Hukum dan Keadilan">
+        <svg viewBox="0 0 440 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi perisai perlindungan hukum, timbangan keadilan, dan pendampingan aman">
+          <rect width="440" height="310" rx="18" fill="#EEE8F7"/>
+          <circle cx="360" cy="66" r="54" fill="#D7B56D" fill-opacity="0.25"/>
+          <circle cx="80" cy="248" r="68" fill="#5B3B91" fill-opacity="0.12"/>
+
+          <!-- Perisai Perlindungan Tengah -->
+          <path d="M220 46L298 80V148C298 205 265 248 220 268C175 248 142 205 142 148V80L220 46Z" fill="#21143D" stroke="#D7B56D" stroke-width="3"/>
+          <path d="M220 66L280 92V146C280 191 255 226 220 243C185 226 160 191 160 146V92L220 66Z" fill="#5B3B91"/>
+
+          <!-- Simbol Keadilan & Keseimbangan -->
+          <line x1="220" y1="102" x2="220" y2="196" stroke="#D7B56D" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="184" y1="126" x2="256" y2="126" stroke="#FBF9FD" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M184 126L170 156H198L184 126Z" fill="#FBF9FD" fill-opacity="0.9"/>
+          <path d="M256 126L242 156H270L256 126Z" fill="#FBF9FD" fill-opacity="0.9"/>
+          <rect x="198" y="196" width="44" height="8" rx="4" fill="#D7B56D"/>
+
+          <!-- Kartu Kiri: Hak & Martabat -->
+          <rect x="24" y="54" width="102" height="72" rx="12" fill="#FFFFFF" stroke="#D5C8EB" stroke-width="1.5"/>
+          <circle cx="46" cy="76" r="10" fill="#EEE8F7"/>
+          <path d="M42 76L45 79L50 73" stroke="#5B3B91" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="64" y="70" width="46" height="6" rx="3" fill="#21143D"/>
+          <rect x="64" y="81" width="34" height="5" rx="2.5" fill="#8C80A8"/>
+          <rect x="38" y="98" width="74" height="6" rx="3" fill="#EEE8F7"/>
+          <rect x="38" y="109" width="56" height="5" rx="2.5" fill="#D7B56D"/>
+
+          <!-- Kartu Kanan: Akses Layanan -->
+          <rect x="314" y="168" width="102" height="78" rx="12" fill="#FFFFFF" stroke="#D5C8EB" stroke-width="1.5"/>
+          <circle cx="336" cy="190" r="10" fill="#21143D"/>
+          <circle cx="336" cy="190" r="4" fill="#D7B56D"/>
+          <rect x="354" y="184" width="46" height="6" rx="3" fill="#21143D"/>
+          <rect x="354" y="195" width="36" height="5" rx="2.5" fill="#5B3B91"/>
+          <rect x="328" y="214" width="74" height="6" rx="3" fill="#EEE8F7"/>
+          <rect x="328" y="226" width="52" height="6" rx="3" fill="#D7B56D" fill-opacity="0.7"/>
+        </svg>
+
+        <div class="hero-visual-caption">
+          <span><strong>Perlindungan & Martabat</strong> — Informasi terstruktur dan mudah diakses</span>
+          <a href="#ebook" class="btn btn-secondary btn-sm">E-book Panduan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bilah Pencarian Informasi Hukum -->
+  <div class="search-band">
+    <div class="container">
+      <div class="search-card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="legalSearchInput"
+              class="search-input"
+              placeholder="Cari topik: kekerasan seksual, KDRT, hak korban, UU TPKS, PP 30/2025, SAPA 129..."
+              aria-label="Cari informasi hukum di LEGALIN"
+            />
+            <button type="button" class="search-clear" id="clearSearchBtn">Hapus</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="searchSubmitBtn">Cari Informasi</button>
+        </div>
+
+        <div class="quick-tags">
+          <span>Topik cepat:</span>
+          <button type="button" class="tag-btn" data-query="kekerasan seksual">Kekerasan Seksual</button>
+          <button type="button" class="tag-btn" data-query="KDRT">Bentuk KDRT</button>
+          <button type="button" class="tag-btn" data-query="kerahasiaan">Kerahasiaan Identitas</button>
+          <button type="button" class="tag-btn" data-query="SAPA 129">SAPA 129</button>
+          <button type="button" class="tag-btn" data-query="PP Nomor 30 Tahun 2025">PP No. 30 Tahun 2025</button>
+        </div>
+
+        <div id="searchResultsPanel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong id="searchSummaryText" style="color:var(--ungu-tua); font-size:0.95rem;"></strong>
+            <button type="button" class="btn btn-secondary btn-sm" id="closeSearchPanelBtn">Tutup Hasil</button>
+          </div>
+          <div class="search-result-grid" id="searchResultsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. TENTANG LEGALIN -->
+  <section class="page-section" id="tentang">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Profil & Latar Belakang</div>
+        <h2>Tentang LEGALIN (Legal Information)</h2>
+        <p>
+          LEGALIN merupakan produk kewirausahaan mahasiswa Fakultas Hukum Universitas Hasanuddin yang dirancang sebagai platform edukasi hukum digital untuk menjembatani pemahaman masyarakat dengan informasi perlindungan hukum bagi korban kekerasan seksual dan KDRT.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <h3>Latar Belakang</h3>
+          <p>
+            Banyak korban maupun masyarakat sekitar belum mengetahui hak-hak hukum, jenis tindak kekerasan yang dilindungi undang-undang, serta jalur bantuan resmi akibat rasa takut, stigma, atau minimnya informasi yang mudah dicerna.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Tujuan Platform</h3>
+          <p>
+            Menyediakan edukasi hukum berbahasa sederhana, memaparkan hak korban dan dasar hukum yang berlaku, menyediakan e-book panduan praktis, serta mengarahkan pengunjung ke lembaga resmi yang berwenang.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Manfaat bagi Masyarakat</h3>
+          <p>
+            Membantu korban, keluarga, pendidik, dan masyarakat umum mengenali tanda kekerasan, menjaga privasi korban, serta mengetahui langkah awal dan kanal layanan resmi secara tepat.
+          </p>
+        </div>
+      </div>
+
+      <div class="disclaimer-banner" role="note">
+        <strong>Penegasan Peran & Batas Layanan LEGALIN:</strong> LEGALIN adalah <strong>media edukasi hukum dan penghubung informasi layanan</strong>, bukan lembaga penegak hukum, bukan penyedia layanan perlindungan langsung, dan bukan pengganti advokat, konselor, tenaga kesehatan, atau aparat berwenang. LEGALIN tidak memproses pengaduan perkara maupun menerbitkan pendapat hukum atas kasus konkret.
+      </div>
+    </div>
+  </section>
+
+  <!-- C. EDUKASI HUKUM -->
+  <section class="page-section alt-bg" id="edukasi">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Materi Edukasi Hukum</div>
+        <h2>Edukasi Kekerasan Seksual & KDRT</h2>
+        <p>
+          Pilih topik di bawah ini untuk membaca penjelasan ringkas dan terstruktur mengenai pengertian, bentuk-bentuk kekerasan, dampak terhadap korban, serta langkah awal mencari perlindungan.
+        </p>
+      </div>
+
+      <div class="edu-tabs" role="tablist" aria-label="Topik Edukasi Hukum">
+        <button type="button" class="edu-tab-btn active" role="tab" aria-selected="true" data-tab="tab-ks">
+          1–2. Kekerasan Seksual & Bentuknya
+        </button>
+        <button type="button" class="edu-tab-btn" role="tab" aria-selected="false" data-tab="tab-kdrt">
+          3–4. KDRT & 4 Bentuknya
+        </button>
+        <button type="button" class="edu-tab-btn" role="tab" aria-selected="false" data-tab="tab-dampak">
+          5. Dampak terhadap Korban
+        </button>
+        <button type="button" class="edu-tab-btn" role="tab" aria-selected="false" data-tab="tab-langkah">
+          6. Langkah Awal Perlindungan
+        </button>
+      </div>
+
+      <!-- Tab 1-2: Kekerasan Seksual -->
+      <div class="edu-panel active" id="tab-ks" role="tabpanel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Pengertian Kekerasan Seksual</h3>
+            <p>
+              Kekerasan seksual adalah perbuatan yang merendahkan, menghina, menyerang, dan/atau tindakan lain terhadap tubuh, hasrat seksual seseorang, dan/atau fungsi reproduksi, yang dilakukan secara paksa, bertentangan dengan kehendak seseorang, atau menyebabkan seseorang tidak mampu memberikan persetujuan dalam keadaan bebas sebagaimana diatur dalam peraturan perundang-undangan (khususnya UU Nomor 12 Tahun 2022 tentang Tindak Pidana Kekerasan Seksual).
+            </p>
+            <p style="margin-top:10px;">
+              Tindakan ini merupakan pelanggaran terhadap hak asasi manusia, martabat kemanusiaan, dan rasa aman individu. Penilaian unsur tindak pidana tertentu mengacu pada rumusan pasal dalam ketentuan hukum yang berlaku.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>2. Bentuk-Bentuk Kekerasan Seksual</h3>
+            <p>
+              Kekerasan seksual tidak terbatas pada kontak fisik saja. Dalam kerangka pengaturan UU TPKS, bentuk-bentuknya meliputi antara lain:
+            </p>
+            <ul class="clean-list">
+              <li><strong>Pelecehan seksual nonfisik</strong> (ucapan, isyarat, atau tindakan bernuansa seksual yang tidak diinginkan dan merendahkan martabat).</li>
+              <li><strong>Pelecehan seksual fisik</strong> (sentuhan atau tindakan fisik bernuansa seksual tanpa persetujuan).</li>
+              <li><strong>Pemaksaan kontrasepsi</strong> dan <strong>pemaksaan sterilisasi</strong>.</li>
+              <li><strong>Pemaksaan perkawinan</strong>, <strong>penyiksaan seksual</strong>, <strong>eksploitasi seksual</strong>, dan <strong>perbudakan seksual</strong>.</li>
+              <li><strong>Kekerasan seksual berbasis elektronik</strong> (termasuk ancaman atau penyebaran konten bermuatan seksual/pribadi tanpa hak atau persetujuan).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3-4: KDRT -->
+      <div class="edu-panel" id="tab-kdrt" role="tabpanel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>3. Pengertian Kekerasan Dalam Rumah Tangga (KDRT)</h3>
+            <p>
+              Berdasarkan Pasal 1 angka 1 Undang-Undang Nomor 23 Tahun 2004 tentang Penghapusan Kekerasan Dalam Rumah Tangga (UU PKDRT), KDRT adalah setiap perbuatan terhadap seseorang terutama perempuan, yang berakibat timbulnya kesengsaraan atau penderitaan secara fisik, seksual, psikologis, dan/atau penelantaran rumah tangga, termasuk ancaman untuk melakukan perbuatan, pemaksaan, atau perampasan kemerdekaan secara melawan hukum dalam lingkup rumah tangga.
+            </p>
+            <p style="margin-top:10px;">
+              Lingkup rumah tangga mencakup suami, istri, anak, orang yang mempunyai hubungan keluarga karena hubungan darah, perkawinan, persusuan, pengasuhan, dan perwalian yang menetap dalam rumah tangga, serta orang yang bekerja membantu rumah tangga dan menetap dalam rumah tangga tersebut.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>4. Empat Bentuk KDRT (Pasal 5 UU PKDRT)</h3>
+            <ul class="clean-list">
+              <li><strong>Kekerasan fisik:</strong> perbuatan yang mengakibatkan rasa sakit, jatuh sakit, atau luka berat.</li>
+              <li><strong>Kekerasan psikis:</strong> perbuatan yang mengakibatkan ketakutan, hilangnya rasa percaya diri, hilangnya kemampuan untuk bertindak, rasa tidak berdaya, dan/atau penderitaan psikis berat pada seseorang.</li>
+              <li><strong>Kekerasan seksual:</strong> meliputi pemaksaan hubungan seksual yang dilakukan terhadap orang yang menetap dalam rumah tangga atau terhadap salah seorang dalam lingkup rumah tangganya dengan orang lain untuk tujuan komersial dan/atau tujuan tertentu.</li>
+              <li><strong>Penelantaran rumah tangga:</strong> menelantarkan orang dalam lingkup rumahnya, padahal menurut hukum yang berlaku baginya atau karena persetujuan atau perjanjian ia wajib memberikan kehidupan, perawatan, atau pemeliharaan kepada orang tersebut (termasuk membatasi atau melarang bekerja yang layak di dalam/luar rumah sehingga korban berada di bawah kendali).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Dampak -->
+      <div class="edu-panel" id="tab-dampak" role="tabpanel">
+        <div class="card">
+          <h3>5. Dampak Kekerasan terhadap Korban</h3>
+          <p>
+            Kekerasan seksual maupun KDRT bukan urusan privat semata dan dapat meninggalkan dampak berlapis yang berlangsung lama, bahkan setelah peristiwa kekerasan berhenti:
+          </p>
+          <div class="grid-3" style="margin-top:16px;">
+            <div class="card" style="background:var(--putih-gading);">
+              <h4 style="margin-bottom:8px;">Dampak Fisik & Kesehatan</h4>
+              <p>Luka fisik, nyeri kronis, gangguan tidur, gangguan kesehatan reproduksi, atau penurunan kondisi kesehatan secara umum.</p>
+            </div>
+            <div class="card" style="background:var(--putih-gading);">
+              <h4 style="margin-bottom:8px;">Dampak Psikologis & Sosial</h4>
+              <p>Kecemasan, trauma, rasa takut, hilangnya rasa aman, isolasi sosial, serta tekanan akibat stigma atau menyalahkan korban (<em>victim blaming</em>).</p>
+            </div>
+            <div class="card" style="background:var(--putih-gading);">
+              <h4 style="margin-bottom:8px;">Dampak Ekonomi & Pendidikan</h4>
+              <p>Hambatan melanjutkan pendidikan atau pekerjaan, ketergantungan ekonomi, serta terganggunya kestabilan kehidupan sehari-hari.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 6: Langkah Awal -->
+      <div class="edu-panel" id="tab-langkah" role="tabpanel">
+        <div class="card">
+          <h3>6. Langkah Awal yang Dapat Dilakukan Korban untuk Mencari Perlindungan</h3>
+          <ul class="clean-list">
+            <li><strong>Utamakan keselamatan diri:</strong> jika kekerasan sedang berlangsung atau ada ancaman langsung, cari tempat yang aman jika memungkinkan dan hubungi orang tepercaya atau layanan/aparat darurat setempat.</li>
+            <li><strong>Hubungi kanal layanan resmi:</strong> korban atau pihak yang mengetahui kejadian dapat menghubungi SAPA 129, UPTD PPA daerah, kepolisian, fasilitas kesehatan, atau lembaga bantuan hukum sesuai kebutuhan.</li>
+            <li><strong>Sampaikan informasi awal secara ringkas:</strong> jelaskan apa yang terjadi, lokasi/waktu secara umum, apakah ada ancaman yang masih berlangsung, dan bantuan yang dibutuhkan.</li>
+            <li><strong>Akses layanan kesehatan bila diperlukan:</strong> pemeriksaan dan dokumentasi medis penting untuk kesehatan maupun kepentingan pembuktian; jangan menunda pertolongan medis.</li>
+            <li><strong>Tanyakan hak pendampingan dan kerahasiaan:</strong> tanyakan mengenai pendampingan hukum/psikososial, perlindungan identitas, dan tempat aman sesuai prosedur lembaga.</li>
+            <li><strong>Simpan catatan secara aman:</strong> catat nomor layanan/petugas dan simpan informasi yang relevan di tempat aman tanpa menyebarkannya di media sosial atau grup percakapan umum.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. HAK-HAK KORBAN -->
+  <section class="page-section" id="hak-korban">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Perlindungan & Martabat Korban</div>
+        <h2>Hak-Hak Korban</h2>
+        <p>
+          Ketentuan peraturan perundang-undangan (termasuk UU TPKS, UU PKDRT, dan peraturan pelaksanaannya) mengakui hak korban untuk diperlakukan secara bermartabat serta memperoleh akses layanan dan perlindungan.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="right-number">01</div>
+          <h3>Hak atas Penanganan</h3>
+          <p>
+            Hak memperoleh layanan awal yang responsif dan layak ketika mengakses bantuan, termasuk pemeriksaan kesehatan, penguatan psikologis awal, serta informasi mengenai layanan dan prosedur yang tersedia.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="right-number">02</div>
+          <h3>Hak atas Perlindungan</h3>
+          <p>
+            Hak mendapatkan keamanan fisik, psikis, maupun perlindungan dari ancaman atau kekerasan lanjutan, termasuk perlindungan sementara atau penetapan perlindungan sesuai ketentuan hukum yang berlaku.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="right-number">03</div>
+          <h3>Hak atas Pemulihan</h3>
+          <p>
+            Hak memperoleh dukungan pemulihan kondisi medis, psikologis, sosial, maupun aspek pemulihan lainnya sesuai kebutuhan korban dan ketentuan peraturan perundang-undangan.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="right-number">04</div>
+          <h3>Hak Mendapatkan Pendampingan</h3>
+          <p>
+            Hak didampingi oleh pihak yang kompeten sesuai ketentuan—seperti bantuan hukum/advokat, pekerja sosial, psikolog, atau pendamping lain—agar korban tidak menghadapi proses sendirian.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="right-number">05</div>
+          <h3>Hak Memperoleh Informasi Proses Hukum</h3>
+          <p>
+            Hak mendapatkan penjelasan yang jelas dan dapat dipahami mengenai tahapan, mekanisme, hak, serta perkembangan proses penanganan dan hukum sesuai kewenangan dan ketentuan yang berlaku.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="right-number">06</div>
+          <h3>Hak atas Kerahasiaan Identitas</h3>
+          <p>
+            Hak atas perlindungan privasi dan kerahasiaan identitas korban sesuai ketentuan perundang-undangan. Identitas, foto, maupun informasi pribadi korban tidak patut disebarluaskan sembarangan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. DASAR HUKUM -->
+  <section class="page-section alt-bg" id="dasar-hukum">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Landasan Peraturan Perundang-Undangan</div>
+        <h2>Dasar Hukum</h2>
+        <p>
+          Ringkasan dasar hukum utama yang menjadi rujukan edukasi di LEGALIN. Periksa naskah lengkap dan status berlaku peraturan melalui JDIH atau portal resmi pemerintah.
+        </p>
+      </div>
+
+      <div class="grid-2" id="lawsContainer">
+        <!-- Dirender dinamis dari state/CMS agar mudah diperbarui -->
+      </div>
+    </div>
+  </section>
+
+  <!-- F. AKSES BANTUAN DAN LAYANAN PERLINDUNGAN -->
+  <section class="page-section" id="bantuan">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Lembaga & Kanal Resmi</div>
+        <h2>Akses Bantuan dan Layanan Perlindungan</h2>
+        <p>
+          Jika Anda atau orang terdekat membutuhkan informasi layanan pengaduan, pendampingan, medis, atau perlindungan, hubungi lembaga resmi berikut sesuai kebutuhan dan wilayah.
+        </p>
+      </div>
+
+      <!-- Sorotan Khusus SAPA 129 -->
+      <div class="sapa-spotlight">
+        <div class="sapa-grid">
+          <div>
+            <div class="hero-tag" style="margin-bottom:10px;">Kanal Resmi Kementerian PPPA</div>
+            <h3>SAPA 129 (Sahabat Perempuan dan Anak)</h3>
+            <p>
+              Layanan pengaduan dan informasi bantuan bagi perempuan dan anak yang mengalami atau mengetahui tindak kekerasan di bawah koordinasi Kementerian Pemberdayaan Perempuan dan Perlindungan Anak.
+            </p>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="https://laporsapa129.kemenpppa.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                Kunjungi Situs SAPA 129
+              </a>
+              <a href="https://direktorilayananppa.kemenpppa.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+                Direktori Layanan PPA
+              </a>
+            </div>
+          </div>
+
+          <div class="sapa-contact-box">
+            <div class="sapa-row">
+              <span>Telepon</span>
+              <strong><a href="tel:129" style="text-decoration:underline;">129</a></strong>
+            </div>
+            <div class="sapa-row">
+              <span>WhatsApp</span>
+              <strong><a href="https://wa.me/628111129129" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">08111-129-129</a></strong>
+            </div>
+            <div class="sapa-row">
+              <span>Website Resmi</span>
+              <strong><a href="https://laporsapa129.kemenpppa.go.id/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">laporsapa129.kemenpppa.go.id</a></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Lembaga Resmi -->
+      <div class="grid-3" id="agenciesContainer">
+        <!-- Dirender dinamis dari state/CMS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- G. E-BOOK LEGALIN -->
+  <section class="page-section alt-bg" id="ebook">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Produk Digital LEGALIN</div>
+        <h2>E-book Panduan Praktis LEGALIN</h2>
+        <p>
+          Akses materi panduan praktis dalam format digital untuk membantu pemahaman mengenai hak korban, langkah awal, serta rujukan lembaga bantuan.
+        </p>
+      </div>
+
+      <div class="ebook-box">
+        <!-- Sampul E-book -->
+        <div class="ebook-cover">
+          <div>
+            <span class="ebook-cover-pill">E-book Resmi LEGALIN</span>
+            <h3>Panduan Praktis Perlindungan Hukum bagi Korban Kekerasan Seksual dan Kekerasan Dalam Rumah Tangga.</h3>
+            <p style="font-size:0.86rem; color:rgba(255,255,255,0.88);">
+              "Kenali Hukum, Pahami Hak, Temukan Perlindungan."
+            </p>
+          </div>
+          <div class="ebook-cover-foot">
+            <strong>LEGALIN — Legal Information</strong><br />
+            Edukasi Hukum • Hak Korban • Akses Layanan
+          </div>
+        </div>
+
+        <!-- Detail & Tombol E-book -->
+        <div>
+          <span class="law-badge" style="margin-bottom:10px; display:inline-block;">Panduan Digital (PDF)</span>
+          <h3 style="font-size:1.35rem; margin-bottom:12px;">
+            Panduan Praktis Perlindungan Hukum bagi Korban Kekerasan Seksual dan Kekerasan Dalam Rumah Tangga.
+          </h3>
+          <p style="color:var(--teks-sekunder); font-size:0.96rem;">
+            E-book ini merangkum penjelasan ringkas mengenai bentuk kekerasan seksual dan KDRT, hak-hak korban, langkah awal mencari perlindungan, prinsip menjaga privasi dan keselamatan, serta daftar lembaga layanan yang dapat dihubungi.
+          </p>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+            <button type="button" class="btn btn-primary" id="readEbookBtn">Baca E-book</button>
+            <a href="#" class="btn btn-gold" id="downloadEbookBtn" download>Unduh E-book</a>
+            <label for="pdfUploadInput" class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Hubungkan / Unggah File PDF
+            </label>
+            <input type="file" id="pdfUploadInput" accept="application/pdf" style="display:none;" />
+          </div>
+
+          <div class="ebook-status" id="ebookStatusBox">
+            <strong>Status Berkas E-book:</strong> <span id="ebookStatusText">Belum ada file PDF eksternal yang dihubungkan. Anda dapat menautkan URL/path PDF melalui menu <em>Kelola Konten</em> atau memilih file PDF lokal untuk dibaca langsung di halaman ini.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Pembaca E-book -->
+      <div class="ebook-reader-panel" id="ebookReaderPanel">
+        <div class="reader-header">
+          <div>
+            <strong id="readerTitle">Pratinjau E-book LEGALIN</strong>
+          </div>
+          <button type="button" class="btn btn-outline-light btn-sm" id="closeReaderBtn">Tutup Pembaca</button>
+        </div>
+        <div class="reader-body" id="readerBody">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. FAQ (FREQUENTLY ASKED QUESTIONS) -->
+  <section class="page-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Tanya Jawab</div>
+        <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        <p>
+          Jawaban ringkas atas pertanyaan umum seputar kekerasan seksual, KDRT, mekanisme pelaporan, kerahasiaan identitas, dan langkah keselamatan.
+        </p>
+      </div>
+
+      <div class="faq-toolbar">
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleAllFaqBtn">Buka Semua Jawaban</button>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Apa yang dimaksud dengan kekerasan seksual?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            Kekerasan seksual adalah perbuatan yang merendahkan, menghina, menyerang, dan/atau tindakan lain terhadap tubuh, hasrat seksual seseorang, dan/atau fungsi reproduksi, yang dilakukan secara paksa, bertentangan dengan kehendak korban, atau ketika korban tidak mampu memberikan persetujuan dalam keadaan bebas sebagaimana diatur dalam ketentuan hukum yang berlaku (termasuk UU Nomor 12 Tahun 2022 tentang TPKS).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Apa saja bentuk KDRT?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            Berdasarkan Pasal 5 UU Nomor 23 Tahun 2004 tentang PKDRT, bentuk kekerasan dalam rumah tangga meliputi: (1) kekerasan fisik, (2) kekerasan psikis, (3) kekerasan seksual, dan (4) penelantaran rumah tangga.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Apakah korban harus melapor sendiri?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            Tidak selalu. Korban dapat didampingi oleh keluarga, pendamping, pekerja sosial, atau pihak yang berwenang, dan dalam ketentuan tertentu pihak lain yang mengetahui peristiwa juga dapat melaporkan atau menghubungi layanan resmi sesuai prosedur yang berlaku. Utamakan kesiapan serta keselamatan korban.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Ke mana korban dapat meminta bantuan?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            Korban atau pendamping dapat menghubungi SAPA 129 Kemen PPPA (telepon 129, WhatsApp 08111-129-129, atau situs resmi SAPA 129), UPTD PPA di daerah setempat, kepolisian, fasilitas layanan kesehatan (puskesmas/rumah sakit), lembaga bantuan hukum, serta LPSK sesuai kebutuhan perlindungan dan ketentuan yang berlaku.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Apakah identitas korban dilindungi?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            Kerangka hukum perlindungan korban mengatur pelindungan privasi dan kerahasiaan identitas korban sesuai ketentuan perundang-undangan dan mekanisme penanganan yang berlaku. Masyarakat dan pihak terkait juga dilarang menyebarluaskan identitas maupun informasi sensitif korban tanpa dasar hukum atau persetujuan yang sah.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Apa yang harus dilakukan jika korban merasa terancam?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            Utamakan keselamatan segera: pindahlah ke tempat yang lebih aman jika memungkinkan, hubungi orang tepercaya atau layanan/aparat berwenang terdekat, serta mintalah informasi mengenai layanan perlindungan dan pendampingan. Jika bahaya bersifat darurat, segera hubungi layanan darurat setempat.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- I. KONTAK UMUM (TANPA DATA SENSITIF KORBAN) -->
+  <section class="page-section alt-bg" id="kontak">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Kontak Umum Platform</div>
+        <h2>Hubungi Tim Edukasi LEGALIN</h2>
+        <p>
+          Formulir ini khusus untuk pertanyaan umum mengenai materi edukasi, kerja sama akademik/komunitas, atau pembaruan tautan informasi. <strong>Jangan menuliskan kronologi kekerasan, identitas korban, alamat rumah, nomor KTP/telepon pribadi, atau informasi sensitif apa pun.</strong>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <form id="generalContactForm" novalidate>
+            <div class="form-group">
+              <label for="senderName">Nama / Instansi (Opsional)</label>
+              <input type="text" id="senderName" class="form-control" placeholder="Contoh: Mahasiswa FH / Komunitas / Umum" maxlength="100" />
+            </div>
+
+            <div class="form-group">
+              <label for="senderTopic">Topik Pertanyaan Umum</label>
+              <select id="senderTopic" class="form-control">
+                <option value="Informasi Edukasi Hukum">Informasi Edukasi Hukum</option>
+                <option value="E-book Panduan LEGALIN">E-book Panduan LEGALIN</option>
+                <option value="Pembaruan Tautan / Direktori Resmi">Pembaruan Tautan / Direktori Resmi</option>
+                <option value="Diskusi / Kegiatan Kampus & Komunitas">Diskusi / Kegiatan Kampus & Komunitas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Pesan Umum (Hindari Data Sensitif / Kronologi)</label>
+              <textarea id="senderMessage" class="form-control" placeholder="Tuliskan pertanyaan umum atau saran pengembangan platform LEGALIN..." maxlength="1000" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kirim Pesan Umum</button>
+
+            <div class="form-feedback" id="contactFeedback" role="status"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Catatan Keamanan & Privasi Informasi</h3>
+          <p style="margin-bottom:12px;">
+            Demi menjaga keamanan dan privasi, LEGALIN menerapkan prinsip kehati-hatian data:
+          </p>
+          <ul class="clean-list">
+            <li>Website ini tidak dirancang untuk menerima pengaduan kasus darurat maupun menyimpan kronologi kekerasan atau data sensitif korban.</li>
+            <li>Untuk pengaduan atau permohonan perlindungan langsung, gunakan kanal resmi seperti SAPA 129, UPTD PPA, kepolisian, atau lembaga layanan berwenang.</li>
+            <li>Pengelola dapat memperbarui ringkasan peraturan dan tautan sumber resmi melalui tombol <strong>Kelola Konten</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span class="font-display" style="color:#FFFFFF; font-size:1.3rem; font-weight:800; letter-spacing:0.04em;">LEGALIN</span>
+            <span style="color:var(--emas); font-size:0.8rem; font-weight:600;">Legal Information</span>
+          </div>
+          <p style="font-weight:600; color:var(--emas-terang); margin-bottom:8px;">
+            "Kenali Hukum, Pahami Hak, Temukan Perlindungan."
+          </p>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.8);">
+            Platform edukasi hukum digital dan informasi akses bantuan bagi masyarakat, khususnya korban kekerasan seksual dan KDRT, yang dikembangkan sebagai produk kewirausahaan mahasiswa Fakultas Hukum Universitas Hasanuddin.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigasi Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang LEGALIN</a></li>
+            <li><a href="#edukasi">Edukasi Hukum</a></li>
+            <li><a href="#hak-korban">Hak-Hak Korban</a></li>
+            <li><a href="#dasar-hukum">Dasar Hukum</a></li>
+            <li><a href="#ebook">E-book LEGALIN</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Layanan & Sumber Resmi</h4>
+          <ul class="footer-links">
+            <li><a href="https://laporsapa129.kemenpppa.go.id/" target="_blank" rel="noopener noreferrer">SAPA 129 Kemen PPPA (Telp 129 / WA 08111-129-129)</a></li>
+            <li><a href="https://direktorilayananppa.kemenpppa.go.id/" target="_blank" rel="noopener noreferrer">Direktori Layanan PPA</a></li>
+            <li><a href="https://jdih.setneg.go.id/" target="_blank" rel="noopener noreferrer">JDIH Nasional (Setneg)</a></li>
+            <li><a href="https://peraturan.bpk.go.id/" target="_blank" rel="noopener noreferrer">Database Peraturan BPK RI</a></li>
+            <li><a href="#bantuan">Daftar Lembaga Perlindungan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>Penafian Hukum (Disclaimer):</strong> LEGALIN merupakan media edukasi dan informasi awal yang bersifat umum. Informasi di dalam website ini bukan konsultasi hukum profesional, bukan pendapat hukum atas perkara tertentu, tidak menjamin perlindungan langsung maupun hasil proses hukum tertentu, serta bukan pengganti peran advokat, pendamping korban, tenaga kesehatan, atau aparat penegak hukum.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow"></span> LEGALIN (Legal Information). Seluruh hak cipta dilindungi.</span>
+        <span>Konten edukasi diperbarui secara berkala.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button type="button" id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Modal Pengelola Konten (CMS Lokal) -->
+  <div class="modal-backdrop" id="cmsModal" role="dialog" aria-modal="true" aria-labelledby="cmsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="cmsModalTitle">Kelola Konten & Tautan Layanan LEGALIN</h3>
+        <button type="button" class="modal-close" id="closeCmsBtn" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.9rem; color:var(--teks-sekunder); margin-bottom:18px;">
+          Perbarui ringkasan dasar hukum, tautan sumber resmi, atau tautan file PDF e-book. Perubahan tersimpan otomatis di peramban (<em>localStorage</em>) sehingga memudahkan presentasi atau pengembangan lanjutan.
+        </p>
+
+        <div class="cms-item-box">
+          <h4 style="margin-bottom:10px;">Pengaturan File E-book PDF</h4>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="cmsEbookTitle">Judul E-book</label>
+            <input type="text" id="cmsEbookTitle" class="form-control" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cmsEbookUrl">URL / Path File PDF E-book (kosongkan jika belum dihubungkan)</label>
+            <input type="url" id="cmsEbookUrl" class="form-control" placeholder="https://contoh.go.id/panduan-legalin.pdf" />
+          </div>
+        </div>
+
+        <div id="cmsLawsList"></div>
+
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:20px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="resetCmsBtn">Kembalikan ke Default</button>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="cancelCmsBtn">Batal</button>
+            <button type="button" class="btn btn-primary btn-sm" id="saveCmsBtn">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "legalin_cms_state_v1";
+
+      const DEFAULT_STATE = {
+        ebook: {
+          title: "Panduan Praktis Perlindungan Hukum bagi Korban Kekerasan Seksual dan Kekerasan Dalam Rumah Tangga.",
+          url: ""
+        },
+        laws: [
+          {
+            id: "uud1945",
+            code: "Konstitusi RI",
+            title: "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+            summary: "Menjadi landasan konstitusional perlindungan hak asasi manusia, pengakuan harkat dan martabat manusia, persamaan di hadapan hukum, serta hak atas rasa aman dan perlindungan terhadap ancaman ketakutan untuk berbuat atau tidak berbuat sesuatu yang merupakan hak asasi.",
+            primaryLabel: "JDIH Nasional (Setneg)",
+            primaryUrl: "https://jdih.setneg.go.id/",
+            secondaryLabel: "JDIH DPR RI",
+            secondaryUrl: "https://www.dpr.go.id/jdih"
+          },
+          {
+            id: "uu12_2022",
+            code: "UU No. 12 Tahun 2022",
+            title: "Undang-Undang Nomor 12 Tahun 2022 tentang Tindak Pidana Kekerasan Seksual",
+            summary: "Mengatur pencegahan tindak pidana kekerasan seksual, penanganan, pelindungan, dan pemulihan hak korban, koordinasi antarlembaga, serta peran serta masyarakat dalam penghapusan tindak pidana kekerasan seksual.",
+            primaryLabel: "Peraturan BPK RI",
+            primaryUrl: "https://peraturan.bpk.go.id/",
+            secondaryLabel: "JDIH Nasional",
+            secondaryUrl: "https://jdih.setneg.go.id/"
+          },
+          {
+            id: "uu23_2004",
+            code: "UU No. 23 Tahun 2004",
+            title: "Undang-Undang Nomor 23 Tahun 2004 tentang Penghapusan Kekerasan Dalam Rumah Tangga",
+            summary: "Mengatur pencegahan dan larangan KDRT (kekerasan fisik, psikis, seksual, dan penelantaran rumah tangga), hak-hak korban, kewajiban pemerintah dan masyarakat, penetapan perintah perlindungan, serta ketentuan pidana.",
+            primaryLabel: "Peraturan BPK RI",
+            primaryUrl: "https://peraturan.bpk.go.id/",
+            secondaryLabel: "JDIH Nasional",
+            secondaryUrl: "https://jdih.setneg.go.id/"
+          },
+          {
+            id: "pp30_2025",
+            code: "PP No. 30 Tahun 2025",
+            title: "Peraturan Pemerintah Nomor 30 Tahun 2025 tentang Pencegahan Tindak Pidana Kekerasan Seksual serta Penanganan, Pelindungan, dan Pemulihan Korban Tindak Pidana Kekerasan Seksual",
+            summary: "Mengatur ketentuan pelaksanaan teknis terkait pencegahan TPKS serta penyelenggaraan penanganan, pelindungan, dan pemulihan hak korban tindak pidana kekerasan seksual sesuai amanat peraturan perundang-undangan.",
+            primaryLabel: "Peraturan BPK RI",
+            primaryUrl: "https://peraturan.bpk.go.id/",
+            secondaryLabel: "JDIH Nasional",
+            secondaryUrl: "https://jdih.setneg.go.id/"
+          }
+        ],
+        agencies: [
+          {
+            name: "SAPA 129 (Kemen PPPA)",
+            category: "Layanan Pengaduan & Informasi",
+            desc: "Layanan pengaduan dan rujukan bantuan bagi perempuan dan anak yang mengalami atau mengetahui kekerasan.",
+            contact: "Telp: 129 • WA: 08111-129-129",
+            url: "https://laporsapa129.kemenpppa.go.id/",
+            cta: "Buka Portal SAPA 129"
+          },
+          {
+            name: "UPTD Perlindungan Perempuan dan Anak (UPTD PPA)",
+            category: "Layanan Daerah",
+            desc: "Unit pelaksana teknis daerah yang memberikan layanan pengaduan, penjangkauan, pendampingan, dan rujukan sesuai kewenangan wilayah.",
+            contact: "Cari unit sesuai provinsi / kabupaten / kota melalui Direktori PPA",
+            url: "https://direktorilayananppa.kemenpppa.go.id/",
+            cta: "Cari di Direktori PPA"
+          },
+          {
+            name: "Kepolisian Negara Republik Indonesia",
+            category: "Penegakan Hukum & Pelaporan",
+            desc: "Menerima laporan/pengaduan tindak pidana serta memberikan perlindungan kepolisian sesuai kewenangan (termasuk unit layanan perempuan dan anak di polres/polda setempat).",
+            contact: "Layanan darurat: 110 / kantor kepolisian terdekat",
+            url: "https://www.polri.go.id/",
+            cta: "Situs Resmi Polri"
+          },
+          {
+            name: "Lembaga Perlindungan Saksi dan Korban (LPSK)",
+            category: "Perlindungan Saksi & Korban",
+            desc: "Lembaga yang bertugas dan berwenang untuk memberikan perlindungan dan hak-hak lain kepada saksi dan/atau korban berdasarkan ketentuan peraturan perundang-undangan.",
+            contact: "Portal & layanan resmi LPSK RI",
+            url: "https://www.lpsk.go.id/",
+            cta: "Kunjungi Situs LPSK"
+          },
+          {
+            name: "Rumah Sakit & Fasilitas Layanan Kesehatan",
+            category: "Layanan Medis & Dokumentasi",
+            desc: "Puskesmas, klinik, dan rumah sakit menyediakan pemeriksaan kesehatan, perawatan luka, dukungan medis, serta dokumentasi medis sesuai kebutuhan dan prosedur layanan.",
+            contact: "Puskesmas / RSUD / Rumah Sakit terdekat atau Kemenkes",
+            url: "https://ayosehat.kemkes.go.id/",
+            cta: "Info Fasilitas Kesehatan"
+          },
+          {
+            name: "Lembaga Bantuan Hukum (LBH) & Advokat",
+            category: "Pendampingan Hukum",
+            desc: "Organisasi bantuan hukum terakreditasi maupun advokat dapat memberikan informasi hukum, pendampingan, dan bantuan hukum sesuai syarat dan ketentuan yang berlaku.",
+            contact: "Sidang / Sistem Informasi Bantuan Hukum (SIDBANKUM) Kemenkum",
+            url: "https://sidbankum.bphn.go.id/",
+            cta: "Direktori Bantuan Hukum"
+          }
+        ]
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            ebook: { ...DEFAULT_STATE.ebook, ...(parsed.ebook || {}) },
+            laws: Array.isArray(parsed.laws) && parsed.laws.length ? parsed.laws : structuredClone(DEFAULT_STATE.laws),
+            agencies: Array.isArray(parsed.agencies) && parsed.agencies.length ? parsed.agencies : structuredClone(DEFAULT_STATE.agencies)
+          };
+        } catch (err) {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+      let uploadedPdfObjectUrl = null;
+      let uploadedPdfFileName = "";
+
+      // Tahun Footer
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+      // Render Dasar Hukum
+      function renderLaws() {
+        const container = document.getElementById("lawsContainer");
+        container.innerHTML = state.laws.map((law, idx) => `
+          <article class="law-card" id="law-${law.id}">
+            <div>
+              <div class="law-meta">
+                <span class="law-badge">Dasar Hukum ${idx + 1} • ${escapeHtml(law.code)}</span>
+              </div>
+              <h3>${escapeHtml(law.title)}</h3>
+              <p style="margin-top:8px;">${escapeHtml(law.summary)}</p>
+            </div>
+            <div class="law-links">
+              <a href="${escapeAttr(law.primaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                ${escapeHtml(law.primaryLabel)} ↗
+              </a>
+              <a href="${escapeAttr(law.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                ${escapeHtml(law.secondaryLabel)} ↗
+              </a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Render Lembaga Bantuan
+      function renderAgencies() {
+        const container = document.getElementById("agenciesContainer");
+        container.innerHTML = state.agencies.map((ag) => `
+          <article class="card">
+            <span class="result-category">${escapeHtml(ag.category)}</span>
+            <h3>${escapeHtml(ag.name)}</h3>
+            <p>${escapeHtml(ag.desc)}</p>
+            <div class="agency-meta">
+              <div><strong>Kontak / Akses:</strong> ${escapeHtml(ag.contact)}</div>
+            </div>
+            <div style="margin-top:16px;">
+              <a href="${escapeAttr(ag.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                ${escapeHtml(ag.cta)} ↗
+              </a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Render Info E-book
+      function getActivePdfSource() {
+        if (uploadedPdfObjectUrl) {
+          return { src: uploadedPdfObjectUrl, label: `File lokal terhubung: ${uploadedPdfFileName}` };
+        }
+        const configuredUrl = (state.ebook.url || "").trim();
+        if (configuredUrl) {
+          return { src: configuredUrl, label: `Tautan PDF terhubung: ${configuredUrl}` };
+        }
+        return { src: "", label: "" };
+      }
+
+      function renderEbookInfo() {
+        const active = getActivePdfSource();
+        const statusEl = document.getElementById("ebookStatusText");
+        const dlBtn = document.getElementById("downloadEbookBtn");
+
+        if (active.src) {
+          statusEl.innerHTML = `<strong>Siap diakses.</strong> ${escapeHtml(active.label)}.`;
+          dlBtn.setAttribute("href", active.src);
+          dlBtn.removeAttribute("aria-disabled");
+          dlBtn.style.opacity = "1";
+          dlBtn.style.pointerEvents = "auto";
+        } else {
+          statusEl.innerHTML = `Belum ada file PDF e-book yang dihubungkan. Anda dapat menautkan URL/path PDF melalui <strong>Kelola Konten</strong> atau klik <strong>Hubungkan / Unggah File PDF</strong> untuk membaca file PDF lokal secara langsung.`;
+          dlBtn.setAttribute("href", "#ebook");
+          dlBtn.setAttribute("aria-disabled", "true");
+          dlBtn.style.opacity = "0.65";
+        }
+      }
+
+      // Pembaca E-book
+      const readerPanel = document.getElementById("ebookReaderPanel");
+      const readerBody = document.getElementById("readerBody");
+      const readerTitle = document.getElementById("readerTitle");
+
+      document.getElementById("readEbookBtn").addEventListener("click", () => {
+        const active = getActivePdfSource();
+        readerTitle.textContent = state.ebook.title;
+
+        if (active.src) {
+          readerBody.innerHTML = `
+            <p style="font-size:0.86rem; color:var(--teks-sekunder); margin-bottom:10px;">
+              Menampilkan: <strong>${escapeHtml(active.label)}</strong>. Jika dokumen tidak tampil otomatis pada peramban tertentu, gunakan tombol unduh atau buka di tab baru.
+            </p>
+            <iframe class="reader-frame" src="${escapeAttr(active.src)}" title="Pembaca E-book LEGALIN"></iframe>
+          `;
+        } else {
+          readerBody.innerHTML = `
+            <div class="card" style="text-align:center; padding:28px;">
+              <h4 style="margin-bottom:8px;">File PDF E-book Belum Dihubungkan</h4>
+              <p style="max-width:560px; margin:0 auto 16px;">
+                Sesuai ketentuan, LEGALIN tidak menggunakan tautan unduhan palsu. Silakan unggah file PDF e-book dari perangkat Anda atau masukkan URL/path file PDF melalui tombol <strong>Kelola Konten</strong>.
+              </p>
+              <label for="pdfUploadInput" class="btn btn-primary btn-sm" style="cursor:pointer;">Pilih File PDF Sekarang</label>
+            </div>
+          `;
+        }
+
+        readerPanel.classList.add("open");
+        readerPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("closeReaderBtn").addEventListener("click", () => {
+        readerPanel.classList.remove("open");
+      });
+
+      document.getElementById("downloadEbookBtn").addEventListener("click", (e) => {
+        const active = getActivePdfSource();
+        if (!active.src) {
+          e.preventDefault();
+          readerPanel.classList.add("open");
+          readerTitle.textContent = state.ebook.title;
+          readerBody.innerHTML = `
+            <div class="disclaimer-banner" style="margin-top:0;">
+              <strong>File PDF belum tersedia:</strong> Hubungkan file PDF e-book terlebih dahulu melalui tombol <strong>Hubungkan / Unggah File PDF</strong> atau menu <strong>Kelola Konten</strong> agar tombol unduh mengarah ke berkas asli.
+            </div>
+          `;
+        }
+      });
+
+      document.getElementById("pdfUploadInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+          alert("Harap pilih berkas berformat PDF (.pdf).");
+          return;
+        }
+        if (uploadedPdfObjectUrl) {
+          URL.revokeObjectURL(uploadedPdfObjectUrl);
+        }
+        uploadedPdfObjectUrl = URL.createObjectURL(file);
+        uploadedPdfFileName = file.name;
+        renderEbookInfo();
+        document.getElementById("readEbookBtn").click();
+      });
+
+      // Tab Edukasi Hukum
+      const tabButtons = document.querySelectorAll(".edu-tab-btn");
+      const tabPanels = document.querySelectorAll(".edu-panel");
+
+      function activateEduTab(tabId) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabId;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === tabId);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateEduTab(btn.dataset.tab));
+      });
+
+      // FAQ Accordion
+      const faqItems = document.querySelectorAll(".faq-item");
+      const toggleAllFaqBtn = document.getElementById("toggleAllFaqBtn");
+
+      faqItems.forEach((item) => {
+        const btn = item.querySelector(".faq-question");
+        btn.addEventListener("click", () => {
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!expanded));
+          item.classList.toggle("open", !expanded);
+        });
+      });
+
+      toggleAllFaqBtn.addEventListener("click", () => {
+        const anyClosed = Array.from(faqItems).some((item) => !item.classList.contains("open"));
+        faqItems.forEach((item) => {
+          const btn = item.querySelector(".faq-question");
+          item.classList.toggle("open", anyClosed);
+          btn.setAttribute("aria-expanded", String(anyClosed));
+        });
+        toggleAllFaqBtn.textContent = anyClosed ? "Tutup Semua Jawaban" : "Buka Semua Jawaban";
+      });
+
+      // Pencarian Informasi Hukum
+      const searchInput = document.getElementById("legalSearchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const searchResultsPanel = document.getElementById("searchResultsPanel");
+      const searchResultsGrid = document.getElementById("searchResultsGrid");
+      const searchSummaryText = document.getElementById("searchSummaryText");
+
+      function buildSearchCorpus() {
+        const items = [
+          {
+            cat: "Edukasi Hukum",
+            title: "Pengertian & Bentuk Kekerasan Seksual",
+            snippet: "Mencakup pelecehan seksual fisik dan nonfisik, pemaksaan kontrasepsi/sterilisasi/perkawinan, penyiksaan/eksploitasi/perbudakan seksual, serta kekerasan seksual berbasis elektronik.",
+            href: "#edukasi",
+            action: () => activateEduTab("tab-ks")
+          },
+          {
+            cat: "Edukasi Hukum",
+            title: "Pengertian & 4 Bentuk KDRT (UU PKDRT)",
+            snippet: "Meliputi kekerasan fisik, kekerasan psikis, kekerasan seksual, dan penelantaran rumah tangga dalam lingkup rumah tangga.",
+            href: "#edukasi",
+            action: () => activateEduTab("tab-kdrt")
+          },
+          {
+            cat: "Edukasi Hukum",
+            title: "Dampak Kekerasan terhadap Korban",
+            snippet: "Dampak fisik, kesehatan, psikologis, sosial, ekonomi, dan pendidikan serta pentingnya lingkungan yang tidak menyalahkan korban.",
+            href: "#edukasi",
+            action: () => activateEduTab("tab-dampak")
+          },
+          {
+            cat: "Edukasi Hukum",
+            title: "Langkah Awal Mencari Perlindungan",
+            snippet: "Mengutamakan keselamatan, menghubungi layanan resmi, menyampaikan informasi ringkas, mengakses layanan kesehatan, dan menanyakan pendampingan.",
+            href: "#edukasi",
+            action: () => activateEduTab("tab-langkah")
+          },
+          {
+            cat: "Hak Korban",
+            title: "6 Hak Utama Korban (Penanganan, Perlindungan, Pemulihan, Pendampingan, Informasi, Kerahasiaan)",
+            snippet: "Hak atas penanganan, perlindungan, pemulihan, pendampingan, informasi proses hukum, dan kerahasiaan identitas sesuai ketentuan berlaku.",
+            href: "#hak-korban",
+            action: null
+          }
+        ];
+
+        state.laws.forEach((law) => {
+          items.push({
+            cat: "Dasar Hukum",
+            title: law.title,
+            snippet: law.summary,
+            href: `#law-${law.id}`,
+            action: null
+          });
+        });
+
+        state.agencies.forEach((ag) => {
+          items.push({
+            cat: "Akses Bantuan",
+            title: ag.name,
+            snippet: `${ag.desc} (${ag.contact})`,
+            href: "#bantuan",
+            action: null
+          });
+        });
+
+        document.querySelectorAll(".faq-item").forEach((faqEl, idx) => {
+          const q = faqEl.querySelector(".faq-question span").textContent;
+          const a = faqEl.querySelector(".faq-answer").textContent.trim();
+          items.push({
+            cat: "FAQ",
+            title: q,
+            snippet: a,
+            href: "#faq",
+            action: () => {
+              const btn = faqEl.querySelector(".faq-question");
+              btn.setAttribute("aria-expanded", "true");
+              faqEl.classList.add("open");
+            }
+          });
+        });
+
+        return items;
+      }
+
+      function runSearch() {
+        const query = searchInput.value.trim();
+        clearSearchBtn.classList.toggle("visible", query.length > 0);
+
+        if (!query) {
+          searchResultsPanel.classList.remove("active");
+          return;
+        }
+
+        const qLower = query.toLowerCase();
+        const corpus = buildSearchCorpus();
+        const matches = corpus.filter(
+          (item) =>
+            item.title.toLowerCase().includes(qLower) ||
+            item.snippet.toLowerCase().includes(qLower) ||
+            item.cat.toLowerCase().includes(qLower)
+        );
+
+        searchResultsPanel.classList.add("active");
+        searchSummaryText.textContent = `Ditemukan ${matches.length} informasi terkait "${query}"`;
+
+        if (matches.length === 0) {
+          searchResultsGrid.innerHTML = `
+            <div class="search-result-item">
+              <p style="font-size:0.9rem;">Tidak ada hasil yang cocok. Coba kata kunci lain seperti <em>KDRT</em>, <em>kekerasan seksual</em>, <em>hak</em>, <em>SAPA 129</em>, atau <em>PP No. 30 Tahun 2025</em>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        searchResultsGrid.innerHTML = matches.map((m, i) => `
+          <div class="search-result-item">
+            <span class="result-category">${escapeHtml(m.cat)}</span>
+            <h4 style="font-size:0.98rem; margin-bottom:6px;">${escapeHtml(m.title)}</h4>
+            <p style="font-size:0.84rem; color:var(--teks-sekunder); margin-bottom:10px;">${escapeHtml(truncate(m.snippet, 145))}</p>
+            <a href="${escapeAttr(m.href)}" class="btn btn-secondary btn-sm" data-search-idx="${i}">Lihat Bagian →</a>
+          </div>
+        `).join("");
+
+        searchResultsGrid.querySelectorAll("[data-search-idx]").forEach((link) => {
+          link.addEventListener("click", () => {
+            const idx = Number(link.dataset.searchIdx);
+            if (matches[idx] && typeof matches[idx].action === "function") {
+              matches[idx].action();
+            }
+          });
+        });
+      }
+
+      searchInput.addEventListener("input", runSearch);
+      document.getElementById("searchSubmitBtn").addEventListener("click", runSearch);
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        runSearch();
+        searchInput.focus();
+      });
+      document.getElementById("closeSearchPanelBtn").addEventListener("click", () => {
+        searchResultsPanel.classList.remove("active");
+      });
+
+      document.querySelectorAll(".tag-btn").forEach((tag) => {
+        tag.addEventListener("click", () => {
+          searchInput.value = tag.dataset.query;
+          runSearch();
+          searchResultsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      // Navigasi Aktif & Menu Mobile
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll("nav.desktop-nav .nav-link");
+
+      window.addEventListener("scroll", () => {
+        const scrollPos = window.scrollY + 140;
+        sections.forEach((sec) => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute("id");
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach((nl) => {
+              nl.classList.toggle("active", nl.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+
+        const backToTop = document.getElementById("backToTop");
+        backToTop.classList.toggle("visible", window.scrollY > 420);
+      });
+
+      document.getElementById("backToTop").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Formulir Kontak Umum (Tanpa Data Sensitif)
+      const contactForm = document.getElementById("generalContactForm");
+      const contactFeedback = document.getElementById("contactFeedback");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("senderMessage").value.trim();
+        if (!msg) {
+          contactFeedback.style.background = "#FDF5E4";
+          contactFeedback.style.color = "#6E4B0A";
+          contactFeedback.textContent = "Silakan isi pesan pertanyaan umum terlebih dahulu.";
+          contactFeedback.classList.add("show");
+          return;
+        }
+        const topic = document.getElementById("senderTopic").value;
+        contactFeedback.style.background = "#EAF6EF";
+        contactFeedback.style.color = "#185C37";
+        contactFeedback.textContent = `Pesan umum mengenai "${topic}" telah dicatat pada tampilan demonstrasi ini. Untuk pengaduan atau bantuan langsung, silakan gunakan kanal resmi seperti SAPA 129.`;
+        contactFeedback.classList.add("show");
+        contactForm.reset();
+      });
+
+      // Modal Kelola Konten (CMS)
+      const cmsModal = document.getElementById("cmsModal");
+      const cmsLawsList = document.getElementById("cmsLawsList");
+      const cmsEbookTitle = document.getElementById("cmsEbookTitle");
+      const cmsEbookUrl = document.getElementById("cmsEbookUrl");
+
+      function openCmsModal() {
+        cmsEbookTitle.value = state.ebook.title;
+        cmsEbookUrl.value = state.ebook.url || "";
+
+        cmsLawsList.innerHTML = state.laws.map((law, i) => `
+          <div class="cms-item-box">
+            <h4 style="margin-bottom:10px;">Dasar Hukum ${i + 1}: ${escapeHtml(law.code)}</h4>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="cmsLawSummary_${i}">Ringkasan Penjelasan</label>
+              <textarea id="cmsLawSummary_${i}" class="form-control" style="min-height:76px;">${escapeHtml(law.summary)}</textarea>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="cmsLawUrl1_${i}">Tautan Resmi Utama (JDIH / BPK)</label>
+                <input type="url" id="cmsLawUrl1_${i}" class="form-control" value="${escapeAttr(law.primaryUrl)}" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="cmsLawUrl2_${i}">Tautan Resmi Pendukung</label>
+                <input type="url" id="cmsLawUrl2_${i}" class="form-control" value="${escapeAttr(law.secondaryUrl)}" />
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        cmsModal.classList.add("open");
+      }
+
+      function closeCmsModal() {
+        cmsModal.classList.remove("open");
+      }
+
+      document.getElementById("openCmsBtn").addEventListener("click", openCmsModal);
+      document.getElementById("openCmsMobileBtn").addEventListener("click", () => {
+        mobileDrawer.classList.remove("open");
+        openCmsModal();
+      });
+      document.getElementById("closeCmsBtn").addEventListener("click", closeCmsModal);
+      document.getElementById("cancelCmsBtn").addEventListener("click", closeCmsModal);
+
+      document.getElementById("saveCmsBtn").addEventListener("click", () => {
+        state.ebook.title = cmsEbookTitle.value.trim() || DEFAULT_STATE.ebook.title;
+        state.ebook.url = cmsEbookUrl.value.trim();
+
+        state.laws = state.laws.map((law, i) => {
+          const sumEl = document.getElementById(`cmsLawSummary_${i}`);
+          const u1El = document.getElementById(`cmsLawUrl1_${i}`);
+          const u2El = document.getElementById(`cmsLawUrl2_${i}`);
+          return {
+            ...law,
+            summary: sumEl ? sumEl.value.trim() : law.summary,
+            primaryUrl: (u1El && u1El.value.trim()) ? u1El.value.trim() : law.primaryUrl,
+            secondaryUrl: (u2El && u2El.value.trim()) ? u2El.value.trim() : law.secondaryUrl
+          };
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderLaws();
+        renderEbookInfo();
+        closeCmsModal();
+      });
+
+      document.getElementById("resetCmsBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = structuredClone(DEFAULT_STATE);
+        renderLaws();
+        renderAgencies();
+        renderEbookInfo();
+        openCmsModal();
+      });
+
+      // Utilitas Keamanan Teks
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """)
+          .replace(/'/g, "'");
+      }
+
+      function escapeAttr(str) {
+        const clean = String(str || "").trim();
+        if (!clean) return "#";
+        return escapeHtml(clean);
+      }
+
+      function truncate(str, maxLen) {
+        if (str.length <= maxLen) return str;
+        return str.slice(0, maxLen).trim() + "...";
+      }
+
+      // Inisialisasi Awal
+      renderLaws();
+      renderAgencies();
+      renderEbookInfo();
+    })();
+  </script>
+</body>
+</html>
